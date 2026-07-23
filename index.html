@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Finder - Discover Delicious Meals</title>
+  <meta name="description" content="Search for any recipe or ingredient and discover delicious meals in seconds. Save your favorites and cook along with step-by-step instructions.">
+  <!-- Google Fonts: Outfit (modern, clean headers) and Poppins (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i data-lucide="chef-hat" class="logo-icon"></i>
+          <span>Recipe Finder</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <button class="nav-btn active" id="nav-home" data-target="home">
+              <i data-lucide="home"></i>
+              <span>Home</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" id="nav-favorites" data-target="favorites">
+              <i data-lucide="heart"></i>
+              <span>Favorites</span>
+              <span class="badge" id="favorites-count">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" id="nav-recent" data-target="recent">
+              <i data-lucide="clock"></i>
+              <span>Recent</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" id="nav-categories" data-target="categories-tab">
+              <i data-lucide="layout-grid"></i>
+              <span>Categories</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" id="nav-random" data-target="random">
+              <i data-lucide="shuffle"></i>
+              <span>Surprise Me!</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" id="nav-about" data-target="about">
+              <i data-lucide="info"></i>
+              <span>About</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="mood-card">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=200" alt="Delicious Salad" class="mood-card-img" />
+          <div class="mood-card-content">
+            <p class="mood-title">Good food</p>
+            <p class="mood-sub">Good mood</p>
+          </div>
+          <i data-lucide="heart" class="mood-heart"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MOBILE HEADER -->
+    <header class="mobile-header">
+      <button class="menu-toggle-btn" id="menu-toggle" aria-label="Toggle Navigation Menu">
+        <i data-lucide="menu"></i>
+      </button>
+      <div class="mobile-logo">
+        <i data-lucide="chef-hat"></i>
+        <span>Recipe Finder</span>
+      </div>
+      <div class="mobile-actions">
+        <button class="theme-toggle-btn mobile-theme-btn" id="mobile-theme-toggle" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+          <i data-lucide="moon"></i>
+        </button>
+        <button class="fav-quick-btn" id="fav-quick-btn" data-target="favorites" aria-label="View Favorites">
+          <i data-lucide="heart"></i>
+          <span class="mobile-badge" id="mobile-favorites-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT VIEW -->
+    <main class="main-content">
+      
+      <!-- HOME VIEW -->
+      <section class="content-view active" id="view-home">
+        <header class="view-header">
+          <div class="title-area">
+            <h1>Find Your <span class="text-gradient">Perfect</span> Recipe</h1>
+            <p class="subtitle">Search for any recipe or ingredient and discover delicious meals in seconds.</p>
+          </div>
+          <div class="header-right-actions">
+            <button class="theme-toggle-icon-btn theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+              <i data-lucide="moon"></i>
+            </button>
+            <div class="header-deco">
+              <i data-lucide="leaf" class="deco-leaf"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- SEARCH SECTION -->
+        <section class="search-section">
+          <form class="search-bar-container" id="search-form">
+            <div class="search-input-wrapper">
+              <i data-lucide="search" class="search-bar-icon"></i>
+              <input type="text" id="recipe-search-input" placeholder="Search for recipes, ingredients..." autocomplete="off">
+              <button type="button" id="clear-search-btn" class="clear-btn" aria-label="Clear search query" style="display: none;">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+            <button type="submit" class="search-btn">
+              <span>Search</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- CATEGORIES FILTER -->
+        <section class="categories-section">
+          <div class="categories-scroll" id="categories-container">
+            <!-- Rendered dynamically -->
+            <button class="category-pill active" data-category="All">All</button>
+            <button class="category-pill" data-category="Breakfast">Breakfast</button>
+            <button class="category-pill" data-category="Lunch">Lunch</button>
+            <button class="category-pill" data-category="Dinner">Dinner</button>
+            <button class="category-pill" data-category="Dessert">Dessert</button>
+            <button class="category-pill" data-category="Vegetarian">Vegetarian</button>
+            <button class="category-pill" data-category="Vegan">Vegan</button>
+          </div>
+        </section>
+
+        <!-- RECIPES DISPLAY SECTION -->
+        <section class="recipes-display-section">
+          <div class="section-title-wrapper">
+            <h2 id="results-title">Popular Recipes</h2>
+            <i data-lucide="sparkles" class="title-sparkle"></i>
+          </div>
+
+          <!-- Loader -->
+          <div class="loader-container" id="recipes-loader" style="display: none;">
+            <div class="skeleton-grid">
+              <!-- Render 6 skeleton cards -->
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-text line-1"></div>
+                <div class="skeleton-text line-2"></div>
+                <div class="skeleton-stats">
+                  <div class="skeleton-stat"></div>
+                  <div class="skeleton-stat"></div>
+                </div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-text line-1"></div>
+                <div class="skeleton-text line-2"></div>
+                <div class="skeleton-stats">
+                  <div class="skeleton-stat"></div>
+                  <div class="skeleton-stat"></div>
+                </div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-text line-1"></div>
+                <div class="skeleton-text line-2"></div>
+                <div class="skeleton-stats">
+                  <div class="skeleton-stat"></div>
+                  <div class="skeleton-stat"></div>
+                </div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-text line-1"></div>
+                <div class="skeleton-text line-2"></div>
+                <div class="skeleton-stats">
+                  <div class="skeleton-stat"></div>
+                  <div class="skeleton-stat"></div>
+                </div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-text line-1"></div>
+                <div class="skeleton-text line-2"></div>
+                <div class="skeleton-stats">
+                  <div class="skeleton-stat"></div>
+                  <div class="skeleton-stat"></div>
+                </div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-text line-1"></div>
+                <div class="skeleton-text line-2"></div>
+                <div class="skeleton-stats">
+                  <div class="skeleton-stat"></div>
+                  <div class="skeleton-stat"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="empty-state" style="display: none;">
+            <div class="empty-icon-wrapper">
+              <i data-lucide="search-code"></i>
+            </div>
+            <h3>No Recipes Found</h3>
+            <p>We couldn't find any recipes matching your search query. Try another keyword or explore the categories.</p>
+            <button class="btn-primary" id="reset-search-btn">Reset Search</button>
+          </div>
+
+          <!-- Grid -->
+          <div class="recipes-grid" id="recipes-grid">
+            <!-- Dynamic Recipe Cards -->
+          </div>
+
+          <!-- Infinite Scroll & Load More Container -->
+          <div class="load-more-container" id="load-more-wrapper" style="display: none;">
+            <button class="btn-primary load-more-btn" id="load-more-btn">
+              <i data-lucide="chevron-down"></i>
+              <span>View More Recipes</span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- FAVORITES VIEW -->
+      <section class="content-view" id="view-favorites">
+        <header class="view-header">
+          <div class="title-area">
+            <h1>Your <span class="text-gradient">Favorite</span> Recipes</h1>
+            <p class="subtitle">Quick access to all the recipes you have saved for later cooking.</p>
+          </div>
+          <div class="header-deco">
+            <i data-lucide="heart" class="deco-heart"></i>
+          </div>
+        </header>
+
+        <div class="recipes-grid" id="favorites-grid">
+          <!-- Dynamic Favorite Cards -->
+        </div>
+
+        <div class="empty-state" id="favorites-empty" style="display: none;">
+          <div class="empty-icon-wrapper">
+            <i data-lucide="heart-off"></i>
+          </div>
+          <h3>No Favorites Yet</h3>
+          <p>Explore recipes and click the heart icon on any card to save it to your favorite collection.</p>
+          <button class="btn-primary" id="browse-from-favs">Browse Recipes</button>
+        </div>
+      </section>
+
+      <!-- RECENT VIEW -->
+      <section class="content-view" id="view-recent">
+        <header class="view-header">
+          <div class="title-area">
+            <h1>Recently <span class="text-gradient">Viewed</span></h1>
+            <p class="subtitle">A list of recipes you checked out recently.</p>
+          </div>
+          <div class="header-deco">
+            <i data-lucide="history" class="deco-history"></i>
+          </div>
+        </header>
+
+        <div class="recipes-grid" id="recent-grid">
+          <!-- Dynamic Recent Cards -->
+        </div>
+
+        <div class="empty-state" id="recent-empty" style="display: none;">
+          <div class="empty-icon-wrapper">
+            <i data-lucide="clock"></i>
+          </div>
+          <h3>No History Yet</h3>
+          <p>Your recently viewed recipes will appear here as you browse the collection.</p>
+          <button class="btn-primary" id="browse-from-recent">Browse Recipes</button>
+        </div>
+      </section>
+
+      <!-- CATEGORIES VIEW (FULL TAB) -->
+      <section class="content-view" id="view-categories-tab">
+        <header class="view-header">
+          <div class="title-area">
+            <h1>Browse by <span class="text-gradient">Category</span></h1>
+            <p class="subtitle">Discover cooking ideas structured by meal type, dessert options, and ingredients.</p>
+          </div>
+          <div class="header-deco">
+            <i data-lucide="layout-grid" class="deco-categories"></i>
+          </div>
+        </header>
+
+        <div class="categories-grid" id="full-categories-grid">
+          <!-- Rendered Dynamically with pictures from API -->
+        </div>
+      </section>
+
+      <!-- ABOUT VIEW -->
+      <section class="content-view" id="view-about">
+        <header class="view-header">
+          <div class="title-area">
+            <h1>About <span class="text-gradient">Recipe Finder</span></h1>
+            <p class="subtitle">Learn about our mission to bring simplicity and delicious meals to your kitchen.</p>
+          </div>
+          <div class="header-deco">
+            <i data-lucide="chef-hat" class="deco-about"></i>
+          </div>
+        </header>
+
+        <div class="about-container">
+          <div class="about-card">
+            <div class="about-hero">
+              <i data-lucide="chef-hat" class="about-logo-icon"></i>
+              <h2>Good food. Good mood.</h2>
+              <p>Our cooking companion app helps you find mouth-watering recipes in a matter of seconds. Filter by categories, save your favorites, keep track of your cooking history, and step up your kitchen game with interactive instructions and video guides.</p>
+            </div>
+            
+            <div class="features-list">
+              <div class="feature-item">
+                <div class="feature-icon"><i data-lucide="search"></i></div>
+                <div class="feature-text">
+                  <h3>Keyword Searching</h3>
+                  <p>Type in any meal name or keyword to retrieve recipes instantly from the database.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"><i data-lucide="check-square"></i></div>
+                <div class="feature-text">
+                  <h3>Interactive Checklists</h3>
+                  <p>Check off ingredients as you prepare them and mark cooking steps completed.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"><i data-lucide="video"></i></div>
+                <div class="feature-text">
+                  <h3>Watch and Cook</h3>
+                  <p>Access high-definition cooking videos directly from each recipe detail page.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"><i data-lucide="heart"></i></div>
+                <div class="feature-text">
+                  <h3>Favorites Collection</h3>
+                  <p>Bookmark your chosen meals for quick, offline-ready reference using local storage.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-footer">
+              <p>Powered by <a href="https://www.themealdb.com" target="_blank" rel="noopener noreferrer">TheMealDB API</a>. Built with ❤️ for food lovers.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT RECIPE DETAIL DRAWER -->
+    <aside class="detail-drawer" id="recipe-detail-drawer">
+      <button class="close-drawer-btn" id="close-drawer-btn" aria-label="Close Details Panel">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="drawer-content" id="drawer-content-body">
+        <!-- Rendered dynamically -->
+        <div class="drawer-empty-state">
+          <i data-lucide="chef-hat" class="empty-chef"></i>
+          <p>Select a recipe to view details, ingredients, and cooking instructions.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- DRAWER BACKDROP (FOR MOBILE VIEWPORTS) -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  </div>
+
+  <!-- JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>
